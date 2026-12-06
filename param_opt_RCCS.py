@@ -2926,6 +2926,7 @@ def main():
         create_sample_config()
         return
 
+    print(f"OT-LCDFT-RCCS version {__version__}")
     print(SKOPT_STATUS)
 
     if args.submit or args.prepare_only:
