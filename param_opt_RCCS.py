@@ -26,7 +26,7 @@ Author : Ken-ichi Yamashita
 License: MIT
 """
 
-__version__ = "1.1.0.dev0"
+__version__ = "1.1.0"
 
 import os
 import subprocess
