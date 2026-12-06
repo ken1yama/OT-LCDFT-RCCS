@@ -1716,6 +1716,7 @@ class OmegaOptimizer:
         
         対象は、この最適化で評価・再利用したすべての点（再開時に読み込んだ点を含む）の
         .gjf / .gjf.ap / .out / .out.old / .chk。結果ファイル・グラフ・ログは残す。
+        optimal では、最適点の .gjf / .out / .chk を残す。
         中断時（Ctrl+C、walltime超過）はここを通らないので、再開に必要なファイルは消えない。
         """
         if self.keep_files == 'all':
@@ -1735,9 +1736,9 @@ class OmegaOptimizer:
         
         deleted = 0
         for name in sorted(names):
-            extensions = ['.gjf', '.gjf.ap', '.out.old']
+            extensions = ['.gjf.ap', '.out.old']
             if name not in keep:
-                extensions += ['.out', '.chk']
+                extensions += ['.gjf', '.out', '.chk']
             for ext in extensions:
                 try:
                     os.remove(f"{name}{ext}")
@@ -1748,7 +1749,7 @@ class OmegaOptimizer:
                     print(f"    削除できませんでした: {name}{ext} ({e})")
         
         if self.keep_files == 'optimal':
-            print(f"計算ファイルを{deleted}個削除しました（最適点の .out と .chk は保持）")
+            print(f"計算ファイルを{deleted}個削除しました（最適点の .gjf・.out・.chk は保持）")
         else:
             print(f"計算ファイルを{deleted}個削除しました（結果ファイルとグラフは保持）")
     

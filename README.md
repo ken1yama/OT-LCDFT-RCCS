@@ -245,7 +245,7 @@ C     1.396000     0.000000     0.000000
 | `optimization.max_parallel_jobs` | 3 状態を同時に計算する数（1 なら順番に、2 以上なら同時に） |
 | `optimization.use_guess_read` | 前回の chk を Guess=Read で読み込む |
 | `optimization.use_existing_outputs` | 既存の .out を読み込んで再開する |
-| `optimization.keep_files` | 完了後の計算ファイル：`all`（全部残す）／`optimal`（最適点の .out・.chk だけ）／`none`（全部消す。結果ファイルとグラフは残る） |
+| `optimization.keep_files` | 完了後の計算ファイル：`all`（全部残す）／`optimal`（最適点の .gjf・.out・.chk だけ）／`none`（全部消す。結果ファイルとグラフは残る） |
 
 `optimization_algorithm` を省略すると、1 次元のモードでは `brent`、`omega_alpha` では `bayesian` になります。
 
