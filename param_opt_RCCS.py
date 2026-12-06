@@ -84,6 +84,7 @@ def read_route_line(lines):
 
 WALLTIME_MARGIN_SEC = 600  # walltime超過判定の余裕（.outのコピーバック等）
 MAX_JOB_NCPUS = 64  # --submit のジョブの上限（3つの計算を1ノード内で走らせるため）
+FULL_NODE_NCPUS = 128  # 1ノード全体。64を超えるのはこの値だけ認める
 
 
 def walltime_to_seconds(walltime):
@@ -2807,12 +2808,16 @@ def submit_optimization_job(config_file, prepare_only=False):
         print(f"エラー: {e}")
         sys.exit(1)
     ncpus = job_ncpus(config)
-    if ncpus > MAX_JOB_NCPUS:
+    if ncpus > MAX_JOB_NCPUS and ncpus != FULL_NODE_NCPUS:
         breakdown = ' + '.join(f"{s} {nprocs[s]}" for s in STATES)
-        print(f"エラー: ジョブのコア数が {ncpus}（{breakdown}）です。{MAX_JOB_NCPUS}コア以下にしてください。")
+        print(f"エラー: ジョブのコア数が {ncpus}（{breakdown}）です。"
+              f"{MAX_JOB_NCPUS}コア以下、または{FULL_NODE_NCPUS}コア（1ノード全体）にしてください。")
         print("  --submit では3つのGaussian計算を1ノード内で同時に走らせるため、")
-        print("  複数ノードにまたがるジョブ（65コア以上）には対応していません。")
+        print(f"  {MAX_JOB_NCPUS + 1}〜{FULL_NODE_NCPUS - 1}コアのジョブには対応していません。")
         sys.exit(1)
+    if ncpus == FULL_NODE_NCPUS:
+        print(f"注意: {FULL_NODE_NCPUS}コア（1ノード全体）のジョブです。初めて使うときは、--prepare-only で作った"
+              "ジョブスクリプトが1ノードを要求していることを確かめてください。")
     job_walltime = seconds_to_walltime(walltime_to_seconds(calc.get('job_walltime', '72:00:00')))
     
     # g16sub -P でジョブスクリプトを作成（gjfはジョブ名・環境設定のためだけに使う）
