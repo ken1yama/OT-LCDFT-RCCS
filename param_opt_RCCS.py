@@ -2815,9 +2815,6 @@ def submit_optimization_job(config_file, prepare_only=False):
         print("  --submit では3つのGaussian計算を1ノード内で同時に走らせるため、")
         print(f"  {MAX_JOB_NCPUS + 1}〜{FULL_NODE_NCPUS - 1}コアのジョブには対応していません。")
         sys.exit(1)
-    if ncpus == FULL_NODE_NCPUS:
-        print(f"注意: {FULL_NODE_NCPUS}コア（1ノード全体）のジョブです。初めて使うときは、--prepare-only で作った"
-              "ジョブスクリプトが1ノードを要求していることを確かめてください。")
     job_walltime = seconds_to_walltime(walltime_to_seconds(calc.get('job_walltime', '72:00:00')))
     
     # g16sub -P でジョブスクリプトを作成（gjfはジョブ名・環境設定のためだけに使う）
