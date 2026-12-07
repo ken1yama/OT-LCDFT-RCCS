@@ -450,6 +450,11 @@ mol
 
 ## 更新履歴
 
+### v1.1.1
+- `keep_files: optimal` で、最適点の .gjf も残すように
+- ジョブのコア数に 128 コア（1 ノード全体）を追加（65〜127 コアはエラー）
+- Zenodo による DOI の付与に対応（`CITATION.cff` を追加）
+
 ### v1.1.0
 - `mode: j_only` を追加：決まったパラメーターで 3 状態を 1 回計算し、IP・EA・HOMO・J² を出力
 - `mode: iterative` を追加：OT と構造最適化を、ω と構造が整合する（|Δω| < `omega_threshold`）まで 1 本のジョブで繰り返す

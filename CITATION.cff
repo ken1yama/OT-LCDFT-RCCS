@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "OT-LCDFT-RCCS: optimal tuning of range-separated hybrid functionals with Gaussian 16 on the RCCS supercomputer"
+abstract: "A Python tool for optimally tuning the range-separation parameter omega (and alpha, beta) of long-range corrected DFT functionals by minimizing J^2 (the sum of squared Koopmans-condition deviations) with Delta-SCF calculations in Gaussian 16, including iterative tuning with geometry optimization. Jobs are submitted on the RCCS supercomputer (Institute for Molecular Science, Japan)."
+type: software
+authors:
+  - family-names: Yamashita
+    given-names: Ken-ichi
+    affiliation: "The University of Osaka"
+version: 1.1.1
+date-released: 2026-12-07
+license: MIT
+repository-code: "https://github.com/ken1yama/OT-LCDFT-RCCS"
+keywords:
+  - density functional theory
+  - range-separated hybrid functional
+  - optimal tuning
+  - Gaussian 16
