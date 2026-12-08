@@ -1,5 +1,7 @@
 # OT-LCDFT-RCCS
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24925754.svg)](https://doi.org/10.5281/zenodo.24925754)
+
 長距離補正（range-separated hybrid, LC）汎関数のパラメーター ω（および α, β）を、J² 値の最小化によって系ごとに最適チューニング（optimal tuning, OT）する Python スクリプトです。
 分子科学研究所 計算科学研究センター（RCCS）のスーパーコンピューターで、`g16sub` により Gaussian 16 のジョブを自動投入して最適化を進めます。
 
@@ -447,6 +449,19 @@ mol
 
 `Geom=AllCheck` で、Opt で得た構造・電荷・多重度を chk から読み込みます（2 つ目の計算にはタイトルと座標は不要です）。
 出力ファイルで、2 つ目の計算のルート行にも IOp が表示されていることを確認してください。
+
+## 引用のしかた
+
+このツールを論文などで使った場合は、Zenodo の DOI で引用してください。
+
+- 計算に使ったバージョンを示す場合（推奨）：そのバージョンの DOI
+  - v1.1.1：[10.5281/zenodo.24925755](https://doi.org/10.5281/zenodo.24925755)
+- バージョンを問わない場合：全バージョン共通の DOI（常に最新版を指します）
+  - [10.5281/zenodo.24925754](https://doi.org/10.5281/zenodo.24925754)
+
+例：K. Yamashita, *OT-LCDFT-RCCS* (version 1.1.1), Zenodo, 2026. https://doi.org/10.5281/zenodo.24925755
+
+各バージョンの DOI は、Zenodo のページ（全バージョン共通の DOI のリンク先）の「Versions」に一覧があります。GitHub のページ右側の「Cite this repository」からも、引用情報（APA・BibTeX）を取得できます。
 
 ## 更新履歴
 
